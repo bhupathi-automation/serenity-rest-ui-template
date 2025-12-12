@@ -1,0 +1,63 @@
+# Maven
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+/.idea/
+/*.iml
+*.iws
+/out/
+
+# Build artifacts
+/build/
+/dist/
+/*.class
+/*.jar
+/*.war
+/*.ear
+/*.nar
+
+# Serenity / test reports / generated artifacts
+/target/site/
+/target/serenity/
+/serenity-output/
+/serenity-reports/
+/test-output/
+/reports/
+/cucumber-report/
+/target/*.json
+
+# Logs and runtime files
+*.log
+/*.log.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / secrets
+.env
+.env.local
+local.properties
+secret.properties
+*.jks
+*.keystore
+
+# IDEs / editors
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# Temporary files
+*~
+*.swp
+*.tmp
+*.temp
+*.bak
+
+# Dependency caches
+/.m2/repository/
+
+# Windows thumbnail cache
+ehthumbs.db
