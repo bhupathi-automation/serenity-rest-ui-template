@@ -5,6 +5,18 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:  # Manual trigger with environment selection
+    inputs:
+      environment:
+        description: "Select environment"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - qa
+#  schedule:  # Scheduled trigger (every Saturday at 3:30 AM UTC - 9AM IST)
+#    - cron: '30 3 * * 6'
 
 jobs:
   build:
@@ -21,10 +33,8 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Install Maven
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y maven
+      - name: Verify Maven
+        run: mvn -version
 
       - name: Run Maven tests
         run: mvn clean verify
