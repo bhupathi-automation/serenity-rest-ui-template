@@ -2,24 +2,41 @@ package com.example.automation.ui.pages;
 
 import net.serenitybdd.core.pages.PageObject;
 import net.serenitybdd.core.annotations.findby.FindBy;
+import net.serenitybdd.core.pages.WebElementFacade;
 import org.openqa.selenium.WebElement;
+import static org.junit.Assert.assertEquals;
 
 public class LoginPage extends PageObject {
 
-    @FindBy(id = "username")
+    @FindBy(name = "email")
     WebElement username;
 
-    @FindBy(id = "password")
+    @FindBy(name = "password")
     WebElement password;
 
-    @FindBy(id = "login")
+    @FindBy(xpath = "//button[@type='submit']")
     WebElement loginButton;
 
-    public void enterUsername(String u){ username.sendKeys(u); }
-    public void enterPassword(String p){ password.sendKeys(p); }
+    @FindBy(xpath = "//*[text()=' Logout']")
+    WebElement logoutButton;
+
+    @FindBy(xpath = "//*[text()=' Home']")
+    WebElement homeLabel;
+
+    @FindBy(xpath = "//a[text()=' Signup / Login']")
+    WebElement loginPageLink;
+
+    public void enterUsername(String user){ username.sendKeys(user); }
+    public void enterPassword(String pass){ password.sendKeys(pass); }
     public void clickLogin(){ loginButton.click(); }
 
-    public void shouldSeeDashboard(){ // stub - in real app, check an element
-        // e.g., findBy(".dashboard").shouldBeVisible();
+    public void shouldSeeDashboard(boolean status){ // stub - in real app, check an element
+        boolean isVisible = logoutButton.isDisplayed();
+        assertEquals(status, isVisible);
+
+    }
+
+    public void clickLoginPageLink() {
+        loginPageLink.click();
     }
 }

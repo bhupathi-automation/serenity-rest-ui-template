@@ -5,7 +5,7 @@ Feature: Login UI
 
 
   @ui @smoke
-  Scenario: Successful login
+  Scenario: Verify successful login with valid credentials
     Given the login page is open
-    When I login with username "joe" and password "password"
-    Then I should see the dashboard page
+    When user login with valid username and password
+    Then user should see the homepage
